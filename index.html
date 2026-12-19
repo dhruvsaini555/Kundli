@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Kundli – Janam Kundli Online</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><h1>🪔 Free Kundli</h1><p>Vedic birth chart (Lahiri ayanamsa) for births in India</p></header>
+
+  <main>
+    <form id="kundli-form">
+      <label>Name <input id="name" required maxlength="60"></label>
+      <label>Date of birth <input id="date" type="date" required min="1900-01-01"></label>
+      <label>Time of birth <input id="time" type="time" required></label>
+
+      <div class="field">
+        <label for="city">Place of birth (India)</label>
+        <div class="ac">
+          <input id="city" placeholder="Type at least 2 letters, e.g. Faridabad" required autocomplete="off">
+          <ul id="suggestions" hidden></ul>
+        </div>
+      </div>
+
+      <button type="submit">Generate Kundli</button>
+      <p id="error" class="error"></p>
+    </form>
+
+    <section id="result" hidden>
+      <h2 id="r-title"></h2>
+      <p id="r-meta" class="muted"></p>
+
+      <div class="grid">
+        <div><h3>Lagna Kundli (North Indian)</h3><div id="chart"></div></div>
+        <div>
+          <h3>Planetary Positions</h3>
+          <table id="planets">
+            <thead><tr><th>Planet</th><th>Sign</th><th>Degree</th><th>Nakshatra</th><th>House</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="manglik"></p>
+        </div>
+      </div>
+
+      <h3>Vimshottari Dasha</h3>
+      <div class="grid">
+        <div><table id="maha"><thead><tr><th>Mahadasha</th><th>From</th><th>To</th></tr></thead><tbody></tbody></table></div>
+        <div><h4 id="antar-title"></h4><table id="antar"><thead><tr><th>Antardasha</th><th>From</th><th>To</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>For guidance and entertainment only. Not a substitute for professional advice.</small>
+    <br><small>Place data © <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0)</small>
+  </footer>
+
+  <script src="lib/astronomy.browser.min.js"></script>
+  <script src="js/cities.js"></script>
+  <script src="js/constants.js"></script>
+  <script src="js/astro.js"></script>
+  <script src="js/dasha.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
