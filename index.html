@@ -27,21 +27,22 @@
       <p id="error" class="error"></p>
     </form>
 
-    <section id="result" hidden>
+        <section id="result" hidden>
       <h2 id="r-title"></h2>
       <p id="r-meta" class="muted"></p>
 
-      <div class="grid">
-        <div><h3>Lagna Kundli (North Indian)</h3><div id="chart"></div></div>
-        <div>
-          <h3>Planetary Positions</h3>
-          <table id="planets">
-            <thead><tr><th>Planet</th><th>Sign</th><th>Degree</th><th>Nakshatra</th><th>House</th></tr></thead>
-            <tbody></tbody>
-          </table>
-          <p id="manglik"></p>
-        </div>
+      <div class="charts">
+        <div><h3>Lagna Kundli (D1)</h3><div id="chart"></div></div>
+        <div><h3>Navamsa (D9)</h3><div id="chart-d9"></div></div>
+        <div><h3>Dashamsa (D10)</h3><div id="chart-d10"></div></div>
       </div>
+
+      <h3>Planetary Positions</h3>
+      <table id="planets">
+        <thead><tr><th>Planet</th><th>Sign</th><th>Degree</th><th>Nakshatra</th><th>House</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="manglik"></p>
 
       <h3>Vimshottari Dasha</h3>
       <div class="grid">

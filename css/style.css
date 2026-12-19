@@ -26,3 +26,6 @@ footer { text-align: center; padding: 1.5rem; color: #7a6a5a; }
 #suggestions { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border: 1px solid #ccb; border-radius: 6px; list-style: none; margin: 2px 0 0; padding: 0; max-height: 260px; overflow-y: auto; z-index: 5; box-shadow: 0 4px 12px #0002; }
 #suggestions li { padding: .55rem .7rem; cursor: pointer; }
 #suggestions li:hover { background: #f6e7cf; }
+.charts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+@media (max-width: 900px) { .charts { grid-template-columns: 1fr; } }
+.charts h3 { margin: .5rem 0; font-size: 1rem; }

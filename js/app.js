@@ -48,6 +48,8 @@ $("kundli-form").addEventListener("submit", e => {
 
   // Chart
   $("chart").innerHTML = Chart.north(res);
+  $("chart-d9").innerHTML = Chart.north(Astro.divisional(res, Astro.navamsaSign));
+  $("chart-d10").innerHTML = Chart.north(Astro.divisional(res, Astro.dashamsaSign));
 
   // Planet table
   const tb = $("planets").querySelector("tbody");

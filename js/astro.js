@@ -76,5 +76,32 @@ const Astro = (() => {
     return { utc, ayanamsa: ayan, lagna, planets, manglik };
   }
 
-  return { calculate, fmtDeg };
+  // ---------- Divisional charts ----------
+
+  // D9 Navamsa: each sign is split into 9 parts of 3°20'.
+  // Counting continues round the zodiac from Aries, so the sign is simply (part number) mod 12.
+  function navamsaSign(lon) {
+    return Math.floor(lon / (30 / 9)) % 12;
+  }
+
+  // D10 Dashamsa: each sign is split into 10 parts of 3°.
+  // Odd signs (Aries, Gemini...) count from the same sign; even signs (Taurus, Cancer...) count from the 9th sign.
+  function dashamsaSign(lon) {
+    const signIndex = Math.floor(lon / 30);
+    const part = Math.floor((lon % 30) / 3);
+    const start = signIndex % 2 === 0 ? signIndex : signIndex + 8;
+    return (start + part) % 12;
+  }
+
+  // Builds a chart in the same shape the chart drawer already understands
+  function divisional(res, signFn) {
+    const lagnaSign = signFn(res.lagna.lon);
+    const planets = res.planets.map(p => {
+      const s = signFn(p.lon);
+      return { name: p.name, signIndex: s, sign: SIGNS[s], house: ((s - lagnaSign + 12) % 12) + 1 };
+    });
+    return { lagna: { signIndex: lagnaSign, sign: SIGNS[lagnaSign] }, planets };
+  }
+
+  return { calculate, fmtDeg, navamsaSign, dashamsaSign, divisional };
 })();
