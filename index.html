@@ -3,58 +3,160 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free Kundli – Janam Kundli Online</title>
+  <title>Free Kundli – Vedic Birth Chart</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header><h1>🪔 Free Kundli</h1><p>Vedic birth chart (Lahiri ayanamsa) for births in India</p></header>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">Kundli</div>
+      <h1>Free Kundli</h1>
+      <p class="subtitle">Vedic birth chart (Lahiri ayanamsa) for births in India</p>
+    </div>
+  </header>
 
   <main>
-    <form id="kundli-form">
-      <label>Name <input id="name" required maxlength="60"></label>
-      <label>Date of birth <input id="date" type="date" required min="1900-01-01"></label>
-      <label>Time of birth <input id="time" type="time" required></label>
+    <section class="form-card" aria-label="Birth details">
+      <form id="kundli-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" placeholder="Full name" required maxlength="60" autocomplete="name">
+          </div>
 
-      <div class="field">
-        <label for="city">Place of birth (India)</label>
-        <div class="ac">
-          <input id="city" placeholder="Type at least 2 letters, e.g. Faridabad" required autocomplete="off">
-          <ul id="suggestions" hidden></ul>
+          <div class="field">
+            <label for="date">Date of birth</label>
+            <input id="date" type="date" required min="1900-01-01">
+          </div>
+
+          <div class="field">
+            <label for="time">Time of birth</label>
+            <input id="time" type="time" required>
+          </div>
+
+          <div class="field field-city">
+            <label for="city">Place of birth (India)</label>
+            <div class="ac">
+              <input id="city" placeholder="Type at least 2 letters, e.g. Faridabad" required autocomplete="off" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false">
+              <ul id="suggestions" role="listbox" hidden></ul>
+            </div>
+          </div>
+
+          <div class="form-action">
+            <button type="submit">Generate Kundli</button>
+          </div>
         </div>
+        <p id="error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="result" class="result-section is-sample" aria-live="polite">
+      <div class="result-header">
+        <p id="sample-badge" class="sample-badge">Sample layout with placeholder values</p>
+        <h2 id="r-title">Kundli of [Name]</h2>
+        <p id="r-meta" class="meta">Born [date] at [time] IST in [place]. Lahiri ayanamsa [00°00′].</p>
       </div>
 
-      <button type="submit">Generate Kundli</button>
-      <p id="error" class="error"></p>
-    </form>
+      <section class="block charts-block" aria-label="Birth charts">
+        <div class="charts" id="charts-grid">
+          <article class="chart-card is-active" data-chart="d1" tabindex="0">
+            <div class="chart-copy">
+              <h3>Lagna chart (D1)</h3>
+              <p>Your main chart. It shows where every planet stood at the moment you were born, and covers your body, character and overall life.</p>
+            </div>
+            <div class="chart-frame" id="chart"></div>
+          </article>
 
-        <section id="result" hidden>
-      <h2 id="r-title"></h2>
-      <p id="r-meta" class="muted"></p>
+          <article class="chart-card" data-chart="d9" tabindex="0">
+            <div class="chart-copy">
+              <h3>Navamsa (D9)</h3>
+              <p>Each sign split into nine parts. Astrologers read it for marriage and for how strong each planet really is.</p>
+            </div>
+            <div class="chart-frame" id="chart-d9"></div>
+          </article>
 
-      <div class="charts">
-        <div><h3>Lagna Kundli (D1)</h3><div id="chart"></div></div>
-        <div><h3>Navamsa (D9)</h3><div id="chart-d9"></div></div>
-        <div><h3>Dashamsa (D10)</h3><div id="chart-d10"></div></div>
-      </div>
+          <article class="chart-card" data-chart="d10" tabindex="0">
+            <div class="chart-copy">
+              <h3>Dashamsa (D10)</h3>
+              <p>Each sign split into ten parts. Read for career and public standing.</p>
+            </div>
+            <div class="chart-frame" id="chart-d10"></div>
+          </article>
+        </div>
 
-      <h3>Planetary Positions</h3>
-      <table id="planets">
-        <thead><tr><th>Planet</th><th>Sign</th><th>Degree</th><th>Nakshatra</th><th>House</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <p id="manglik"></p>
+        <div class="chart-tabs" role="tablist" aria-label="Select divisional chart">
+          <button type="button" class="chart-tab is-active" role="tab" aria-selected="true" data-target="d1">D1</button>
+          <button type="button" class="chart-tab" role="tab" aria-selected="false" data-target="d9">Navamsa</button>
+          <button type="button" class="chart-tab" role="tab" aria-selected="false" data-target="d10">Dashamsa</button>
+        </div>
 
-      <h3>Vimshottari Dasha</h3>
-      <div class="grid">
-        <div><table id="maha"><thead><tr><th>Mahadasha</th><th>From</th><th>To</th></tr></thead><tbody></tbody></table></div>
-        <div><h4 id="antar-title"></h4><table id="antar"><thead><tr><th>Antardasha</th><th>From</th><th>To</th></tr></thead><tbody></tbody></table></div>
-      </div>
+        <p class="section-note">Divisional charts change with minutes of birth time, so check your time of birth before relying on D9 and D10.</p>
+      </section>
+
+      <section class="block" aria-labelledby="planets-heading">
+        <h3 id="planets-heading" class="block-title">Planetary positions</h3>
+        <div class="table-wrap">
+          <table id="planets">
+            <thead>
+              <tr>
+                <th>Planet</th>
+                <th>Sign</th>
+                <th class="num">Degree</th>
+                <th>Nakshatra</th>
+                <th class="num">House</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="manglik" class="manglik-note">Manglik check: [result of the basic rule].</p>
+      </section>
+
+      <section class="block" aria-labelledby="dasha-heading">
+        <h3 id="dasha-heading" class="block-title">Vimshottari dasha</h3>
+
+        <div class="dasha-timeline-card">
+          <div id="dasha-bar" class="dasha-bar" role="list" aria-label="120-year Vimshottari dasha timeline"></div>
+          <div id="dasha-legend" class="dasha-legend" aria-label="Dasha cycle durations"></div>
+        </div>
+
+        <div class="dasha-grid">
+          <div class="table-wrap">
+            <table id="maha">
+              <thead>
+                <tr>
+                  <th>Mahadasha</th>
+                  <th>From</th>
+                  <th>To</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="dasha-antar-col">
+            <p id="antar-title" class="table-caption" hidden></p>
+            <div class="table-wrap">
+              <table id="antar">
+                <thead>
+                  <tr>
+                    <th>Antardasha</th>
+                    <th>From</th>
+                    <th>To</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
 
-  <footer>
-    <small>For guidance and entertainment only. Not a substitute for professional advice.</small>
-    <br><small>Place data © <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0)</small>
+  <footer class="site-footer">
+    <p>For guidance and entertainment only. Not a substitute for professional advice.</p>
+    <p>Place data © <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a> (CC BY 4.0)</p>
   </footer>
 
   <script src="lib/astronomy.browser.min.js"></script>
