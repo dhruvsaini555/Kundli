@@ -3,144 +3,365 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free Kundli – Vedic Birth Chart</title>
+  <title>compx — Precision Vedic Astrology & Life Path Readings</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand">Kundli</div>
-      <h1>Free Kundli</h1>
-      <p class="subtitle">Vedic birth chart (Lahiri ayanamsa) for births in India</p>
+<body class="mode-landing">
+  <!-- Live 12-constellation celestial background -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky glass navigation -->
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <button type="button" class="brand-btn" id="brand-home" aria-label="compx home">
+        <span class="brand-mark">✦</span>
+        <span class="brand-name">compx</span>
+      </button>
+
+      <nav class="nav-links" id="nav-landing-links" aria-label="Primary">
+        <a href="#specialties">Specialties</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#entry-form-card" class="nav-cta">Enter Chart</a>
+      </nav>
+
+      <nav class="nav-links" id="nav-app-links" aria-label="Chart navigation" hidden>
+        <button type="button" class="nav-link-btn" data-nav="portal">Portal</button>
+        <button type="button" class="nav-link-btn" data-nav="overview">Overview</button>
+        <button type="button" class="nav-link-btn" data-nav="breakup">Breakup</button>
+        <button type="button" class="nav-link-btn" data-nav="career">Career</button>
+        <button type="button" class="nav-link-btn" data-nav="relationships">Relationships</button>
+        <button type="button" class="nav-edit-btn" id="btn-edit-details">Edit details</button>
+      </nav>
     </div>
   </header>
 
   <main>
-    <section class="form-card" aria-label="Birth details">
-      <form id="kundli-form" novalidate>
-        <div class="form-grid">
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" placeholder="Full name" required maxlength="60" autocomplete="name">
-          </div>
-
-          <div class="field">
-            <label for="date">Date of birth</label>
-            <input id="date" type="date" required min="1900-01-01">
-          </div>
-
-          <div class="field">
-            <label for="time">Time of birth</label>
-            <input id="time" type="time" required>
-          </div>
-
-          <div class="field field-city">
-            <label for="city">Place of birth (India)</label>
-            <div class="ac">
-              <input id="city" placeholder="Type at least 2 letters, e.g. Faridabad" required autocomplete="off" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false">
-              <ul id="suggestions" role="listbox" hidden></ul>
-            </div>
-          </div>
-
-          <div class="form-action">
-            <button type="submit">Generate Kundli</button>
-          </div>
+    <!-- ================= STAGE 1: LANDING ================= -->
+    <section id="view-landing" class="view view-landing">
+      <div class="landing-hero">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>compx · Vedic Observatory</span>
         </div>
-        <p id="error" class="error" role="alert" hidden></p>
-      </form>
-    </section>
 
-    <section id="result" class="result-section is-sample" aria-live="polite">
-      <div class="result-header">
-        <p id="sample-badge" class="sample-badge">Sample layout with placeholder values</p>
-        <h2 id="r-title">Kundli of [Name]</h2>
-        <p id="r-meta" class="meta">Born [date] at [time] IST in [place]. Lahiri ayanamsa [00°00′].</p>
+        <h1 class="hero-title">Clarity written in your exact sky.</h1>
+
+        <p class="hero-subtitle">
+          At <strong>compx</strong>, we specialize in
+          <span class="highlight-inline">breakup prediction</span>,
+          <span class="highlight-inline">career path</span>, and
+          <span class="highlight-inline">relationships prediction</span>
+          — computed with Lahiri sidereal precision for births across India.
+        </p>
+
+        <div class="entry-card glass-panel" id="entry-form-card">
+          <div class="entry-card-head">
+            <h2>Begin your reading</h2>
+            <p>Enter your birth details to unlock your live constellation chart, divisional insights, and personalized services.</p>
+          </div>
+
+          <form id="kundli-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" placeholder="e.g. Aarav Sharma" required maxlength="60" autocomplete="name">
+              </div>
+
+              <div class="field">
+                <label for="date">Date of birth</label>
+                <input id="date" type="date" required min="1900-01-01">
+              </div>
+
+              <div class="field">
+                <label for="time">Time of birth (IST)</label>
+                <input id="time" type="time" required>
+              </div>
+
+              <div class="field field-city">
+                <label for="city">Place of birth (India)</label>
+                <div class="ac">
+                  <input id="city" placeholder="Type at least 2 letters, e.g. Faridabad" required autocomplete="off" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false">
+                  <ul id="suggestions" role="listbox" hidden></ul>
+                </div>
+              </div>
+
+              <div class="form-action">
+                <button type="submit" class="btn-primary">
+                  <span>Enter Your Chart</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+            <p id="error" class="error" role="alert" hidden></p>
+          </form>
+        </div>
+
+        <p class="hero-scroll-hint">All 12 zodiac constellations drift live behind you</p>
       </div>
 
-      <section class="block charts-block" aria-label="Birth charts">
-        <div class="charts" id="charts-grid">
-          <article class="chart-card is-active" data-chart="d1" tabindex="0">
-            <div class="chart-copy">
-              <h3>Lagna chart (D1)</h3>
-              <p>Your main chart. It shows where every planet stood at the moment you were born, and covers your body, character and overall life.</p>
-            </div>
-            <div class="chart-frame" id="chart"></div>
-          </article>
-
-          <article class="chart-card" data-chart="d9" tabindex="0">
-            <div class="chart-copy">
-              <h3>Navamsa (D9)</h3>
-              <p>Each sign split into nine parts. Astrologers read it for marriage and for how strong each planet really is.</p>
-            </div>
-            <div class="chart-frame" id="chart-d9"></div>
-          </article>
-
-          <article class="chart-card" data-chart="d10" tabindex="0">
-            <div class="chart-copy">
-              <h3>Dashamsa (D10)</h3>
-              <p>Each sign split into ten parts. Read for career and public standing.</p>
-            </div>
-            <div class="chart-frame" id="chart-d10"></div>
-          </article>
+      <section id="specialties" class="landing-section">
+        <div class="section-head">
+          <span class="section-eyebrow">What we specialize in</span>
+          <h2>Three focused readings by compx</h2>
+          <p>Precision sidereal calculations translated into clear, calm, actionable guidance.</p>
         </div>
 
-        <div class="chart-tabs" role="tablist" aria-label="Select divisional chart">
-          <button type="button" class="chart-tab is-active" role="tab" aria-selected="true" data-target="d1">D1</button>
-          <button type="button" class="chart-tab" role="tab" aria-selected="false" data-target="d9">Navamsa</button>
-          <button type="button" class="chart-tab" role="tab" aria-selected="false" data-target="d10">Dashamsa</button>
-        </div>
+        <div class="specialty-grid">
+          <article class="glass-panel specialty-card">
+            <span class="card-index">01</span>
+            <h3>Breakup Prediction</h3>
+            <p>Reads the 7th, 8th, and 12th house axes, Mars/Manglik dynamics, Venus condition, Navamsa stability, and active dasha triggers.</p>
+          </article>
 
-        <p class="section-note">Divisional charts change with minutes of birth time, so check your time of birth before relying on D9 and D10.</p>
+          <article class="glass-panel specialty-card">
+            <span class="card-index">02</span>
+            <h3>Career Path</h3>
+            <p>Maps your 10th house and lord, Dashamsa (D10) standing, Saturn–Sun work signature, and upcoming career transition periods.</p>
+          </article>
+
+          <article class="glass-panel specialty-card">
+            <span class="card-index">03</span>
+            <h3>Relationships Prediction</h3>
+            <p>Explores partnership temperament through your 7th house, Moon emotional baseline, Venus, Jupiter, and D9 Navamsa core.</p>
+          </article>
+        </div>
       </section>
 
-      <section class="block" aria-labelledby="planets-heading">
-        <h3 id="planets-heading" class="block-title">Planetary positions</h3>
-        <div class="table-wrap">
-          <table id="planets">
-            <thead>
-              <tr>
-                <th>Planet</th>
-                <th>Sign</th>
-                <th class="num">Degree</th>
-                <th>Nakshatra</th>
-                <th class="num">House</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+      <section id="how-it-works" class="landing-section landing-steps">
+        <div class="section-head">
+          <span class="section-eyebrow">How it works</span>
+          <h2>An observatory built around your birth moment</h2>
         </div>
-        <p id="manglik" class="manglik-note">Manglik check: [result of the basic rule].</p>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <span class="step-num">I</span>
+            <h3>Enter your details</h3>
+            <p>Select any city or town in India with accurate GeoNames coordinates and Lahiri ayanamsa math.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">II</span>
+            <h3>Choose your path</h3>
+            <p>Step into a full D1, Navamsa (D9), or Dashamsa (D10) overview—or open a specialized compx reading.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">III</span>
+            <h3>Scroll through your sky</h3>
+            <p>Travel house by house as the live background transforms to match each zodiac constellation in your chart.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= STAGE 2: PORTAL / CHOOSER ================= -->
+    <section id="view-portal" class="view view-portal" hidden>
+      <div class="portal-hero">
+        <div class="portal-badge" id="portal-meta"></div>
+        <h1 class="portal-title">Welcome, <span id="portal-name"></span></h1>
+        <p class="portal-subtitle">Your live sky is now tuned to your <strong id="portal-lagna-inline"></strong> ascendant. Choose how you would like to explore your chart.</p>
+
+        <div class="triad-row" id="portal-triad"></div>
+      </div>
+
+      <div class="portal-section">
+        <div class="portal-group-head">
+          <span class="section-eyebrow">Option 1 · General Chart Overview</span>
+          <h2>Scroll through all 12 houses with live constellations</h2>
+          <p>Pick a chart to begin a continuous house-by-house journey, followed by all charts, planetary positions, and Vimshottari dasha.</p>
+        </div>
+
+        <div class="choice-grid">
+          <button type="button" class="glass-panel choice-card" data-open-overview="d1">
+            <div class="choice-top">
+              <span class="choice-tag">D1 · Main Chart</span>
+              <span class="choice-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3>Lagna Chart (D1)</h3>
+            <p>Your primary birth chart—body, character, relationships, vocation, and overall life arc.</p>
+            <div class="choice-meta" id="choice-meta-d1"></div>
+          </button>
+
+          <button type="button" class="glass-panel choice-card" data-open-overview="d9">
+            <div class="choice-top">
+              <span class="choice-tag">D9 · Marriage &amp; Strength</span>
+              <span class="choice-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3>Navamsa (D9)</h3>
+            <p>Each sign split into nine parts—read for marriage, inner strength, and lasting maturity.</p>
+            <div class="choice-meta" id="choice-meta-d9"></div>
+          </button>
+
+          <button type="button" class="glass-panel choice-card" data-open-overview="d10">
+            <div class="choice-top">
+              <span class="choice-tag">D10 · Career &amp; Standing</span>
+              <span class="choice-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3>Dashamsa (D10)</h3>
+            <p>Each sign split into ten parts—read for vocation, leadership, and public standing.</p>
+            <div class="choice-meta" id="choice-meta-d10"></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="portal-section">
+        <div class="portal-group-head">
+          <span class="section-eyebrow">Option 2 · compx Specialized Services</span>
+          <h2>Focused predictions tailored to your chart</h2>
+          <p>Deep readings combining D1, D9, D10, Manglik rules, and your live Vimshottari dasha timing.</p>
+        </div>
+
+        <div class="choice-grid">
+          <button type="button" class="glass-panel choice-card choice-service" data-open-service="breakup">
+            <div class="choice-top">
+              <span class="choice-tag">compx Service · 01</span>
+              <span class="choice-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3>Breakup Prediction</h3>
+            <p>Examine friction markers, separation triggers, protective buffers, and active timing windows.</p>
+          </button>
+
+          <button type="button" class="glass-panel choice-card choice-service" data-open-service="career">
+            <div class="choice-top">
+              <span class="choice-tag">compx Service · 02</span>
+              <span class="choice-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3>Career Path</h3>
+            <p>Uncover natural archetypes, 10th-house momentum, D10 standing, and growth timing.</p>
+          </button>
+
+          <button type="button" class="glass-panel choice-card choice-service" data-open-service="relationships">
+            <div class="choice-top">
+              <span class="choice-tag">compx Service · 03</span>
+              <span class="choice-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3>Relationships Prediction</h3>
+            <p>Understand how you love, partnership expectations, Navamsa compatibility, and dasha outlook.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STAGE 3A: OVERVIEW SCROLL JOURNEY ================= -->
+    <section id="view-overview" class="view view-overview" hidden>
+      <!-- Fixed House Progress Rail -->
+      <aside class="house-rail" id="house-rail" aria-label="House progress">
+        <div class="rail-title" id="rail-chart-label">D1</div>
+        <div class="rail-dots" id="rail-dots"></div>
+      </aside>
+
+      <!-- Mobile floating house badge -->
+      <div class="mobile-house-pill" id="mobile-house-pill" hidden></div>
+
+      <!-- Opening Ascendant Hero -->
+      <section class="overview-intro" id="overview-intro">
+        <div class="intro-grid">
+          <div class="intro-copy">
+            <div class="chart-switcher-bar" role="tablist" aria-label="Switch divisional chart">
+              <button type="button" class="pill-tab" role="tab" data-overview-chart="d1">Lagna (D1)</button>
+              <button type="button" class="pill-tab" role="tab" data-overview-chart="d9">Navamsa (D9)</button>
+              <button type="button" class="pill-tab" role="tab" data-overview-chart="d10">Dashamsa (D10)</button>
+            </div>
+
+            <span class="section-eyebrow" id="overview-eyebrow"></span>
+            <h1 id="overview-title"></h1>
+            <p class="overview-meta" id="overview-meta"></p>
+            <p class="overview-desc" id="overview-desc"></p>
+
+            <div class="intro-actions">
+              <a href="#house-chapters" class="btn-primary">
+                <span>Scroll through the 12 houses</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#reference-section" class="btn-ghost">Jump to Dasha &amp; Tables</a>
+            </div>
+          </div>
+
+          <div class="intro-chart-wrap glass-panel">
+            <div id="overview-hero-chart" class="chart-frame"></div>
+          </div>
+        </div>
       </section>
 
-      <section class="block" aria-labelledby="dasha-heading">
-        <h3 id="dasha-heading" class="block-title">Vimshottari dasha</h3>
+      <!-- 12 Continuous Scroll House Chapters -->
+      <div id="house-chapters" class="house-chapters"></div>
 
-        <div class="dasha-timeline-card">
-          <div id="dasha-bar" class="dasha-bar" role="list" aria-label="120-year Vimshottari dasha timeline"></div>
-          <div id="dasha-legend" class="dasha-legend" aria-label="Dasha cycle durations"></div>
+      <!-- Full Reference Observatory (All 3 charts, Planets, Dasha) -->
+      <section id="reference-section" class="reference-section">
+        <div class="ref-head">
+          <span class="section-eyebrow">Complete Observatory Data</span>
+          <h2 id="ref-title"></h2>
+          <p id="ref-meta" class="meta"></p>
         </div>
 
-        <div class="dasha-grid">
-          <div class="table-wrap">
-            <table id="maha">
+        <div class="block charts-block">
+          <div class="charts" id="charts-grid">
+            <article class="glass-panel chart-card is-active" data-chart="d1" tabindex="0">
+              <div class="chart-copy">
+                <h3>Lagna chart (D1)</h3>
+                <p>Your main chart. It shows where every planet stood at the moment you were born, and covers your body, character and overall life.</p>
+              </div>
+              <div class="chart-frame" id="chart"></div>
+            </article>
+
+            <article class="glass-panel chart-card" data-chart="d9" tabindex="0">
+              <div class="chart-copy">
+                <h3>Navamsa (D9)</h3>
+                <p>Each sign split into nine parts. Astrologers read it for marriage and for how strong each planet really is.</p>
+              </div>
+              <div class="chart-frame" id="chart-d9"></div>
+            </article>
+
+            <article class="glass-panel chart-card" data-chart="d10" tabindex="0">
+              <div class="chart-copy">
+                <h3>Dashamsa (D10)</h3>
+                <p>Each sign split into ten parts. Read for career and public standing.</p>
+              </div>
+              <div class="chart-frame" id="chart-d10"></div>
+            </article>
+          </div>
+
+          <div class="chart-tabs" role="tablist" aria-label="Select divisional chart">
+            <button type="button" class="chart-tab is-active" role="tab" aria-selected="true" data-target="d1">D1</button>
+            <button type="button" class="chart-tab" role="tab" aria-selected="false" data-target="d9">Navamsa</button>
+            <button type="button" class="chart-tab" role="tab" aria-selected="false" data-target="d10">Dashamsa</button>
+          </div>
+
+          <p class="section-note">Divisional charts change with minutes of birth time, so check your time of birth before relying on D9 and D10.</p>
+        </div>
+
+        <div class="block">
+          <h3 class="block-title">Planetary positions</h3>
+          <div class="table-wrap glass-panel">
+            <table id="planets">
               <thead>
                 <tr>
-                  <th>Mahadasha</th>
-                  <th>From</th>
-                  <th>To</th>
+                  <th>Planet</th>
+                  <th>Sign</th>
+                  <th class="num">Degree</th>
+                  <th>Nakshatra</th>
+                  <th class="num">House</th>
                 </tr>
               </thead>
               <tbody></tbody>
             </table>
           </div>
+          <p id="manglik" class="manglik-note"></p>
+        </div>
 
-          <div class="dasha-antar-col">
-            <p id="antar-title" class="table-caption" hidden></p>
-            <div class="table-wrap">
-              <table id="antar">
+        <div class="block">
+          <h3 class="block-title">Vimshottari dasha</h3>
+
+          <div class="dasha-timeline-card glass-panel">
+            <div id="dasha-bar" class="dasha-bar" role="list" aria-label="120-year Vimshottari dasha timeline"></div>
+            <div id="dasha-legend" class="dasha-legend" aria-label="Dasha cycle durations"></div>
+          </div>
+
+          <div class="dasha-grid">
+            <div class="table-wrap glass-panel">
+              <table id="maha">
                 <thead>
                   <tr>
-                    <th>Antardasha</th>
+                    <th>Mahadasha</th>
                     <th>From</th>
                     <th>To</th>
                   </tr>
@@ -148,15 +369,71 @@
                 <tbody></tbody>
               </table>
             </div>
+
+            <div class="dasha-antar-col">
+              <p id="antar-title" class="table-caption" hidden></p>
+              <div class="table-wrap glass-panel">
+                <table id="antar">
+                  <thead>
+                    <tr>
+                      <th>Antardasha</th>
+                      <th>From</th>
+                      <th>To</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block service-cta-strip glass-panel">
+          <div>
+            <span class="section-eyebrow">Go Deeper with compx</span>
+            <h3>Explore our specialized predictions</h3>
+            <p>Turn your chart data into focused guidance for love, separation risk, and career direction.</p>
+          </div>
+          <div class="cta-buttons">
+            <button type="button" class="btn-ghost" data-open-service="breakup">Breakup Prediction</button>
+            <button type="button" class="btn-ghost" data-open-service="career">Career Path</button>
+            <button type="button" class="btn-primary" data-open-service="relationships">Relationships</button>
           </div>
         </div>
       </section>
     </section>
+
+    <!-- ================= STAGE 3B: SPECIALIZED SERVICE ================= -->
+    <section id="view-service" class="view view-service" hidden>
+      <div class="service-header">
+        <div class="chart-switcher-bar" role="tablist" aria-label="Switch compx specialty">
+          <button type="button" class="pill-tab" role="tab" data-open-service="breakup">Breakup Prediction</button>
+          <button type="button" class="pill-tab" role="tab" data-open-service="career">Career Path</button>
+          <button type="button" class="pill-tab" role="tab" data-open-service="relationships">Relationships Prediction</button>
+        </div>
+
+        <span class="section-eyebrow" id="srv-eyebrow"></span>
+        <h1 id="srv-title"></h1>
+        <p class="srv-headline" id="srv-headline"></p>
+        <p class="srv-summary" id="srv-summary"></p>
+
+        <div class="srv-metrics" id="srv-metrics"></div>
+      </div>
+
+      <div class="srv-body" id="srv-body"></div>
+
+      <div class="srv-footer-actions">
+        <button type="button" class="btn-primary" data-open-overview="d1">Explore 12-House Overview →</button>
+        <button type="button" class="btn-ghost" data-nav-action="portal">Back to Portal</button>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <p>For guidance and entertainment only. Not a substitute for professional advice.</p>
-    <p>Place data © <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a> (CC BY 4.0)</p>
+    <div class="footer-brand">✦ compx</div>
+    <p>Breakup prediction · Career path · Relationships prediction</p>
+    <p class="footer-disclaimer">For guidance and entertainment only. Not a substitute for professional advice.</p>
+    <p class="footer-attr">Place data © <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">GeoNames</a> (CC BY 4.0)</p>
   </footer>
 
   <script src="lib/astronomy.browser.min.js"></script>
@@ -165,6 +442,8 @@
   <script src="js/astro.js"></script>
   <script src="js/dasha.js"></script>
   <script src="js/chart.js"></script>
+  <script src="js/insights.js"></script>
+  <script src="js/sky.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
